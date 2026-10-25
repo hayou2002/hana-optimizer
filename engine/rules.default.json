@@ -16,6 +16,16 @@
     "note": "外部挂载根默认零写入：只读巡检 + 出方案 + notify；执行需用户另行授权（默认人执行）",
     "redlines": ["world", "data", "logs", "*.db", ".git", ".env", "*.key", "*.pem", "secrets*", "归档大件"]
   },
+  "collaboration": {
+    "enabled": true,
+    "protocol": ".optimize/COLLABORATION.md",
+    "coordinationDir": "_temp/collaboration",
+    "leases": "_temp/collaboration/leases",
+    "events": "_temp/collaboration/events.jsonl",
+    "leaseMinutes": 30,
+    "sharedAgents": ["codex", "hanako"],
+    "privateStateNeverShared": ["sessions", "archived_sessions", "memories", "skills", "plugins", "databases", "credentials", ".git"]
+  },
   "tempLifecycle": {
     "_temp/截图": 7,
     "_temp/数据": 14,

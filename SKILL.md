@@ -7,6 +7,8 @@ description: "优化大师（hana-optimizer）：把「工作区治理规范集�
 
 把「工作区治理规范集」落成**三个可执行动作**：**认识对象 → 制定怎么动 → 让它按节奏发生**。
 
+**共享根协作**：Hanako 与 Codex 共用 `OH-WorkSpace`，但保留各自的 cwd、会话、认证、规则文件和回收账本。编辑共享项目或共享文件前，读 `.optimize/COLLABORATION.md`，查 `_temp/collaboration/leases/` 租约，完成后写检查点并记录 `events.jsonl` 交接。完整规则见 `references/多Agent协作协议.md`。租约不是文件所有权；有效租约属于另一 Agent 时停止写入。
+
 **这是 skill，不是程序——没有独立引擎。** 手就是我自己：用 `read`/`ls`/`find`/`grep`/`exec_command` 现场扫描与搬运，加上平台工具（`extension_manager`、记忆工具、`automation`）。规则内置在 skill 里，判断留给我，拍板留给人。
 
 - **我（脑 ＋ 手）**：扫描、分类、出方案、执行、验证。
@@ -85,6 +87,7 @@ description: "优化大师（hana-optimizer）：把「工作区治理规范集�
 6. **本体/外部/记忆不做自动删除**：这三板块出方案后，执行走通道（`extension_manager` / 平台记忆工具 / 人 / 经许可的 FULL 域命令）。
 7. **检查点**：每次动了东西，写 `_temp/检查点/{YYYYMMDD}-归类检查点.md`，三张表（操作记录 / 关联更新 / 指针复核），保留 10 份。没动东西 → 一句"工作区很干净 ⭐"。
 8. **规则来源**：见开头三来源。规则改动同批更新 `<工作区>/.optimize/rules.json` 与内置规则文档，防抄本漂移。
+9. **共享根协作**：有并发写风险时先查租约；另一 Agent 持有效租约时不写。共享项目用同一套 `work/`、`outputs/`、`source.md`，不把另一 Agent 的会话、凭据或私有状态带进项目。
 
 ---
 
@@ -179,6 +182,7 @@ description: "优化大师（hana-optimizer）：把「工作区治理规范集�
 5. **执行**：`storage/`、`projects/` 是保护区，我用 `exec_command`（FULL 域）搬运；外部根同样走 FULL 域；进 `inbox`/反悔区同用 `exec_command`。**搬前必出方案、必留痕。**
 6. **撤销窗口**：归家后别急在原位放新文件（放回时"原位被占用即拒"）。
 7. **关联同步（动了就必须做，顺序固定十步）**：① pinned 记忆（`unpin`+`pin`）→ ② 经验库（`recall_experience` 查重 → `record_experience`）→ ③ 其它 SKILL.md/README/项目索引 grep 旧路径改写 → ④ `<工作区>/.optimize/rules.json` 归类表 ← ⑤ cron prompt 与根 `AGENTS.md` → ⑥ 外部根内引用 → ⑦ 本体台账与技能引用 → ⑧ git tag / 历史随迁 → ⑨ `preferences.json` → ⑩ `config.yaml` ＋ `studio-mounts.json`。
+8. **共享根并发**：修改共享项目前用 `codex-optimizer` 的 `collaborate claim` 申明租约，完成后追加 `handoff` 并 `release`。两个 Agent 的 Git checkout、会话、私密记忆和凭据保持隔离。
 
 ### B. 经验记忆修剪（板块 4 · 知识法域）
 1. 先现场盘点：`pinned.md` 字数、`experience/` 篇数与类数、`memory/summaries`、`daily`、`facts.db` 体积。

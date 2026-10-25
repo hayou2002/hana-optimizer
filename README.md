@@ -16,6 +16,12 @@
 
 **四个板块**：工作区 ／ 外部工作文件夹 ／ Hana 本体（`~/.hanako`）／ 经验与记忆。
 
+## 与 Codex 共用工作根
+
+`OH-WorkSpace` 可同时由 Hanako 和 Codex 治理。两者共用 `projects/`、`storage/`、生命周期明确的 `_temp/` 文件和根 `AGENTS.md`，各自保留 cwd、会话、认证、私密记忆、Git checkout、规则文件与回收账本。
+
+编辑共享项目或共享文件前先读 `.optimize/COLLABORATION.md`，用配套 `codex-optimizer` 的 `collaborate status` 查租约，空闲时 `claim`；完成后写检查点，`handoff` 记录交接，再 `release`。另一 Agent 持有效租约时停止写入。完整边界见 [多 Agent 协作协议](references/多Agent协作协议.md)。
+
 ## 设计原则
 
 - **无引擎**：不依赖任何 CLI 或 App。Agent 既是"脑"也是"手"——用现场命令（`Get-ChildItem` / `Move-Item` / `Test-Path` …）扫描与搬运。
@@ -57,6 +63,8 @@ hana-optimizer/
         ├── README.md            规范总纲
         └── 01~08                结构与清理/整理规范
 ```
+
+`references/多Agent协作协议.md` 约束共享项目、租约、交接、冲突和检查点；它不合并两套 Agent 的私有状态。
 
 ## 适配你的环境
 
