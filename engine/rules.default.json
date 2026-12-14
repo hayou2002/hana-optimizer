@@ -40,5 +40,21 @@
   "logKeepDays": 3,
   "oversizedMB": 50,
   "classify": { "png": "inbox", "jpg": "inbox", "jpeg": "inbox", "webp": "inbox" },
-  "guard": { "maxItems": 30, "maxBytes": 209715200, "maxTops": 2, "planTtlMinutes": 15 }
+  "guard": { "maxItems": 30, "maxBytes": 209715200, "maxTops": 2, "planTtlMinutes": 15 },
+  "targets": {
+    "note": "控制论目标集，定义见 references/控制论闭环.md。用户给出量化体积诉求时把 activeBytesTargetRatio 设为目标比例（如 0.5），分轮逼近。",
+    "rootStrayMax": 0,
+    "tempExpiredMax": 0,
+    "inboxStaleDays": 14,
+    "driftBandRatio": 0.05,
+    "activeBytesTargetRatio": null
+  },
+  "loop": {
+    "note": "反馈回路状态落点。增益上限仍以 guard 为准，此处只管回路参数，避免双源。",
+    "stateFile": ".optimize/loop-state.json",
+    "ledgerFile": ".optimize/loop-ledger.jsonl",
+    "sensorShallow": ["rootStrayCount", "tempExpiredCount", "inboxStaleCount", "checkpointCount"],
+    "sensorDeep": ["zoneBytes", "duplicateGroups", "oversizedTop", "brokenRefs"],
+    "doubleLoopRounds": { "suggestThresholdAt": 2, "proposeRuleChangeAt": 3 }
+  }
 }
